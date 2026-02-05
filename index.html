@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monitoramento de Ferramentas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <h1>Monitoramento de Ferramentas</h1>
+        <p>Registre saídas e devoluções usando o leitor de código de barras.</p>
+      </div>
+      <button id="reset-data" class="ghost">Limpar dados</button>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Cadastro de ferramentas</h2>
+        <form id="tool-form" class="form-grid">
+          <label>
+            Nome da ferramenta
+            <input type="text" name="toolName" placeholder="Ex.: Furadeira" required />
+          </label>
+          <label>
+            Código de barras
+            <input type="text" name="barcode" placeholder="Escaneie ou digite" required />
+          </label>
+          <label>
+            Localização
+            <input type="text" name="location" placeholder="Ex.: Armário A" />
+          </label>
+          <button type="submit">Salvar ferramenta</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Movimentação</h2>
+        <form id="movement-form" class="form-grid">
+          <label>
+            Ação
+            <select name="action" required>
+              <option value="checkout">Saída</option>
+              <option value="return">Devolução</option>
+            </select>
+          </label>
+          <label>
+            Código de barras
+            <input type="text" name="movementBarcode" placeholder="Escaneie" required />
+          </label>
+          <label>
+            Responsável
+            <input type="text" name="responsible" placeholder="Nome do colaborador" required />
+          </label>
+          <label>
+            Observações
+            <input type="text" name="notes" placeholder="Opcional" />
+          </label>
+          <button type="submit">Registrar movimentação</button>
+        </form>
+        <p class="helper-text">
+          Dica: deixe o cursor no campo de código de barras para registrar automaticamente com o leitor.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Ferramentas</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Ferramenta</th>
+                <th>Código de barras</th>
+                <th>Localização</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tools-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Histórico de movimentações</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Data/Hora</th>
+                <th>Ferramenta</th>
+                <th>Ação</th>
+                <th>Responsável</th>
+                <th>Observações</th>
+              </tr>
+            </thead>
+            <tbody id="movements-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Os dados ficam salvos no navegador (localStorage).</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
